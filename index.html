@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>República Livre de Aurélia</title>
+<meta name="claude:search" content="Site oficial fictício de uma micronação libertária chamada República Livre de Aurélia, no estilo de projetos como Liberland. O visitante conhece a bandeira, o brasão, a constituição, o governo e a moeda, e pode preencher um pedido de cidadania que gera uma carteira de identidade digital. Visual de cartaz cívico em azul-petróleo, branco e coral, com bandeira ondulando.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cívica, orgulhosa e acolhedora — uma nação pequena que se leva a sério.
+   IDEA: o site se comporta como um passaporte + carta constitucional.
+   PICTURE: a bandeira de Aurélia ondulando sobre o mar, e a carteira de cidadão gerada ao vivo.
+   COLOUR and TYPE: azul-petróleo dominante, branco de apoio, coral do sol como acento; Marcellus (letra de inscrição) + Source Sans 3.
+   LAYOUT: faixas de cor de ponta a ponta, hero com bandeira grande, seções numeradas como artigos. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071c21);--ink:light-dark(#0b2a31,#e6f3f4);--soft:light-dark(#eef6f6,#0d2a31);--line:light-dark(#cfe2e3,#1d434b);--sea:#0b5d6b;--deep:#073f49;--coral:#e8453c;--sun:#ffb347;--mut:light-dark(#4b6a70,#9fbec2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(30px,4vw,46px)}h3{font-size:22px}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px)}
+nav .brand{display:flex;align-items:center;gap:10px;font-family:Marcellus,serif;font-size:19px;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{flex:none;text-decoration:none;padding:10px 10px;border-radius:8px;font-size:15px;opacity:.9}
+nav .links a:hover,nav .links a:focus-visible{background:#ffffff1f;opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;font:600 16px "Source Sans 3",sans-serif;cursor:pointer;text-decoration:none;background:var(--coral);color:#fff}
+.btn.ghost{background:transparent;border:2px solid currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--sea),var(--deep));color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(42px,6.4vw,80px);margin-bottom:.25em}
+.hero .motto{font-family:Marcellus,serif;font-size:22px;color:var(--sun);margin:0 0 18px}
+.hero p{max-width:56ch;opacity:.92}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.flagbox{aspect-ratio:4/3;width:100%}
+.flagbox svg{width:100%;height:100%;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#ffffff33;margin-top:48px;border-radius:14px;overflow:hidden}
+.stats div{background:var(--deep);padding:18px 20px}
+.stats b{display:block;font-family:Marcellus,serif;font-size:clamp(26px,3vw,36px);font-weight:400;white-space:nowrap}
+.stats span{font-size:14px;opacity:.8}
+/* grids */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card p{margin:.3em 0 0}
+.soft{background:var(--soft)}
+.art{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;padding:18px 0;border-top:1px solid var(--line)}
+.art .n{font-family:Marcellus,serif;font-size:15px;color:var(--coral);padding-top:3px;white-space:nowrap}
+.art h3{margin:0}.art p{grid-column:2;margin:0}
+.symbol{display:flex;gap:20px;align-items:center}
+.symbol svg{flex:none;width:120px;height:120px}
+/* gov chart */
+.gov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.gov .card{border-top:5px solid var(--sea)}
+.gov .card:nth-child(2){border-top-color:var(--coral)}.gov .card:nth-child(3){border-top-color:var(--sun)}
+/* citizenship */
+.cit{background:var(--deep);color:#fff}
+.cit .two{align-items:center}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px "Source Sans 3",sans-serif;min-height:46px;padding:10px 14px;border-radius:10px;border:1px solid #ffffff55;background:#ffffff14;color:#fff}
+select option{color:#000}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{min-height:auto;width:20px;height:20px;margin-top:3px;flex:none}
+.idcard{background:linear-gradient(135deg,#fff,#e4f1f2);color:#0b2a31;border-radius:20px;padding:22px;box-shadow:0 30px 60px #0006;aspect-ratio:1.586;display:grid;grid-template-rows:auto 1fr auto;max-width:520px;width:100%;margin:0 auto;position:relative;overflow:hidden}
+.idcard .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:Marcellus,serif;font-size:clamp(13px,2vw,17px)}
+.idcard .mid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.idcard .photo{width:clamp(64px,14vw,96px);aspect-ratio:3/4;border-radius:10px;background:var(--sea);display:grid;place-items:center;color:#fff;font-family:Marcellus,serif;font-size:32px}
+.idcard dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:clamp(12px,1.8vw,14px)}
+.idcard dt{color:#4b6a70}.idcard dd{margin:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idcard .mrz{font:12px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.06em;color:#0b5d6b;overflow:hidden;white-space:nowrap}
+.idcard .wm{position:absolute;right:-30px;bottom:-30px;width:180px;opacity:.12}
+.ok{background:#ffffff1a;border-left:4px solid var(--sun);padding:12px 16px;border-radius:8px;display:none}
+/* assembleia */
+.credf input{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.prop{border-top:1px solid var(--line);padding:18px 0}
+.prop h3{margin-bottom:4px}.prop p{margin:0 0 10px}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line);margin:8px 0}
+.bar i{display:block;background:var(--sea)}.bar i+i{background:var(--coral)}
+.votes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn.small{min-height:44px;padding:0 18px;font-size:15px}.btn.sea{background:var(--sea)}
+.code{font:700 20px ui-monospace,Consolas,monospace;background:#ffffff22;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.copy{min-height:44px;margin-left:6px;padding:0 14px;border-radius:8px;border:1px solid #fff8;background:transparent;color:#fff;font:600 14px "Source Sans 3",sans-serif;cursor:pointer}
+.demo{background:var(--sun);color:#3a2500;text-align:center;font-size:14px;padding:8px 16px}
+/* currency */
+.coin{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.coin svg{width:150px;height:150px;flex:none}
+.conv{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:16px}
+.conv input{background:var(--bg);color:var(--ink);border-color:var(--line);width:160px}
+.conv output{font-family:Marcellus,serif;font-size:30px;white-space:nowrap}
+/* news */
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.news time{font-size:14px;color:var(--coral);font-weight:700;white-space:nowrap}
+details{border-top:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+details p{margin:0 0 14px}
+footer{background:#041e24;color:#cfe3e5;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+@keyframes wave{0%,100%{transform:skewY(0deg) translateY(0)}50%{transform:skewY(-1.6deg) translateY(4px)}}
+.wave{animation:wave 5s ease-in-out infinite;transform-origin:left center}
+@media(prefers-reduced-motion:reduce){.wave{animation:none}html{scroll-behavior:auto}}
+@media(max-width:860px){.hero .wrap,.two,.gov,.news{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.symbol{flex-direction:column;align-items:flex-start}nav .links{width:100%}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sun" viewBox="-50 -50 100 100">
+      <g fill="#e8453c">
+        <circle r="20"/>
+        <g id="rays"><path d="M0-46 5-27H-5Z"/><path d="M0 46 5 27H-5Z"/><path d="M-46 0-27 5V-5Z"/><path d="M46 0 27 5V-5Z"/></g>
+        <use href="#rays" transform="rotate(45)"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<nav aria-label="Principal">
+  <a class="brand" href="#inicio"><svg width="30" height="30"><use href="#sun"/></svg>Aurélia</a>
+  <div class="links">
+    <a href="#sobre">Sobre</a><a href="#simbolos">Símbolos</a><a href="#constituicao">Constituição</a><a href="#governo">Governo</a><a href="#cidadania">Cidadania</a><a href="#assembleia">Assembleia</a><a href="#moeda">Moeda</a><a href="#noticias">Notícias</a><a href="#faq">Perguntas</a>
+  </div>
+</nav>
+
+<header class="hero band" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>República Livre de Aurélia</h1>
+      <p class="motto">Liberdade, Mar e Sol</p>
+      <p>Uma micronação fundada na liberdade individual, no governo mínimo e na cooperação voluntária. Sem impostos compulsórios, com cidadania aberta a pessoas de qualquer lugar do mundo que compartilhem nossos valores.</p>
+      <div class="cta"><a class="btn" href="#cidadania">Solicitar cidadania</a><a class="btn ghost" href="#constituicao">Ler a Constituição</a></div>
+    </div>
+    <div class="flagbox">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Bandeira de Aurélia ondulando sobre o mar">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347" stop-opacity=".35"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></linearGradient>
+          <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+          <clipPath id="fc"><path d="M80 40 C150 20 230 70 330 42 V182 C230 210 150 160 80 180Z"/></clipPath>
+        </defs>
+        <circle cx="300" cy="230" r="120" fill="url(#sky)"/>
+        <path d="M0 250 Q50 238 100 250 T200 250 T300 250 T400 250 V300 H0Z" fill="#ffffff22"/>
+        <path d="M0 268 Q50 256 100 268 T200 268 T300 268 T400 268 V300 H0Z" fill="#ffffff1a"/>
+        <path d="M60 268 Q140 240 220 268 Z" fill="#06343d"/>
+        <rect x="74" y="30" width="7" height="236" rx="3" fill="#e6f3f4"/>
+        <circle cx="77.5" cy="28" r="7" fill="#ffb347"/>
+        <g class="wave">
+          <g clip-path="url(#fc)">
+            <rect x="80" y="20" width="260" height="200" fill="#ffffff"/>
+            <path d="M80 20 L340 20 L340 60 L80 210Z" fill="#0b5d6b"/>
+            <use href="#sun" x="245" y="105" width="80" height="80"/>
+            <rect x="80" y="20" width="260" height="200" fill="url(#shade)"/>
+          </g>
+          <path d="M80 40 C150 20 230 70 330 42 V182 C230 210 150 160 80 180Z" fill="none" stroke="#00000022"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap stats">
+    <div><b>2026</b><span>Ano de fundação</span></div>
+    <div><b id="sCid">—</b><span>Cidadãos aprovados</span></div>
+    <div><b id="sPais">—</b><span>Países representados</span></div>
+    <div><b>0%</b><span>Imposto compulsório</span></div>
+  </div>
+</header>
+
+<section class="band" id="sobre">
+  <div class="wrap two">
+    <div>
+      <h2>Uma nação nascida de uma ideia</h2>
+      <p>Aurélia foi proclamada em 7 de dezembro de 2026 sobre a Ilhota de Aurélia, um banco de areia e rocha no Atlântico Sul não reivindicado por nenhum Estado. Seus fundadores acreditam que uma comunidade pode prosperar com regras simples, respeito à propriedade e liberdade de escolha.</p>
+      <p>Enquanto busca reconhecimento internacional, a república funciona como comunidade digital: cidadãos e e-residentes participam das decisões, abrem empresas sob o registro aureliano e constroem juntos as instituições do novo país.</p>
+    </div>
+    <div class="cards" style="margin-top:0">
+      <div class="card"><h3>Liberdade pessoal</h3><p>Cada cidadão é dono da própria vida, do próprio trabalho e das próprias escolhas.</p></div>
+      <div class="card"><h3>Governo mínimo</h3><p>O Estado existe para proteger direitos, não para administrar a vida das pessoas.</p></div>
+      <div class="card"><h3>Contribuição voluntária</h3><p>A república se mantém com doações e taxas de serviços escolhidos, nunca com tributos forçados.</p></div>
+      <div class="card"><h3>Aberta ao mundo</h3><p>Qualquer pessoa, de qualquer país, pode pedir cidadania se aceitar a Constituição.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="simbolos">
+  <div class="wrap">
+    <h2>Símbolos nacionais</h2>
+    <div class="cards">
+      <div class="card symbol">
+        <svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#fff" stroke="#cfe2e3"/><path d="M0 0H120V20L0 90Z" fill="#0b5d6b"/><use href="#sun" x="72" y="44" width="40" height="40"/></svg>
+        <div><h3>A bandeira</h3><p>O azul-petróleo é o mar que nos cerca; o branco, a página em branco de uma nação nova; o sol coral, a liberdade que nasce a cada dia.</p></div>
+      </div>
+      <div class="card symbol">
+        <svg viewBox="0 0 120 120"><path d="M20 12H100V60C100 88 80 104 60 112 40 104 20 88 20 60Z" fill="#0b5d6b"/><path d="M20 70H100V60 70C96 92 78 104 60 112 42 104 24 92 20 70Z" fill="#fff"/><path d="M28 80Q44 72 60 80T92 80" fill="none" stroke="#0b5d6b" stroke-width="4"/><use href="#sun" x="35" y="18" width="50" height="50"/></svg>
+        <div><h3>O brasão</h3><p>Um escudo com o sol nascente sobre as ondas, lembrando que Aurélia surgiu do mar e se orienta pela luz.</p></div>
+      </div>
+      <div class="card">
+        <h3>O hino — “Aurora Livre”</h3>
+        <p><i>Do mar profundo ergueu-se a terra,<br>sob o sol que ninguém prendeu;<br>livre é o povo que não se encerra,<br>livre é a mão que o trabalho deu.</i></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="constituicao">
+  <div class="wrap two">
+    <div>
+      <h2>A Constituição em sete artigos</h2>
+      <p class="mut">Curta de propósito. Uma constituição que todos conseguem ler é uma constituição que todos conseguem defender.</p>
+    </div>
+    <div id="arts"></div>
+  </div>
+</section>
+
+<section class="band soft" id="governo">
+  <div class="wrap">
+    <h2>Como Aurélia é governada</h2>
+    <p class="mut" style="max-width:65ch">Três poderes pequenos, eleitos pelos cidadãos para mandatos curtos, com limites claros de atuação.</p>
+    <div class="gov">
+      <div class="card"><h3>Conselho Executivo</h3><p>Cinco conselheiros eleitos por dois anos. Representam a república no exterior e cuidam do registro de cidadãos e empresas.</p></div>
+      <div class="card"><h3>Assembleia Livre</h3><p>Aberta a todo cidadão. Propostas precisam de maioria de dois terços, e toda lei nova expira em dez anos se não for renovada.</p></div>
+      <div class="card"><h3>Tribunal Arbitral</h3><p>Árbitros escolhidos pelas partes resolvem disputas com base na Constituição e nos contratos firmados livremente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cit" id="cidadania">
+  <div class="wrap two">
+    <div>
+      <h2>Solicite sua cidadania</h2>
+      <p style="opacity:.9">Preencha o pedido e veja sua carteira de cidadão aureliano tomar forma. A cidadania é gratuita; e-residência para empresas é opcional.</p>
+      <form id="f" novalidate>
+        <div class="row">
+          <label>Nome completo<input id="nome" required autocomplete="name"></label>
+          <label>País de origem<input id="pais" required autocomplete="country-name"></label>
+        </div>
+        <div class="row">
+          <label>Data de nascimento<input id="nasc" type="date" required></label>
+          <label>Tipo de pedido
+            <select id="tipo"><option>Cidadania</option><option>E-residência</option><option>Cidadania + E-residência</option></select>
+          </label>
+        </div>
+        <label>E-mail para contato (opcional)<input id="email" type="email" autocomplete="email"></label>
+        <label>Por que você quer ser aureliano?<textarea id="motivo" rows="3"></textarea></label>
+        <label class="check"><input type="checkbox" id="aceito">Li e aceito os sete artigos da Constituição de Aurélia.</label>
+        <div><button class="btn" type="submit">Enviar pedido</button></div>
+        <p class="ok" id="ok" role="status"></p>
+      </form>
+    </div>
+    <div>
+      <div class="idcard" aria-live="polite">
+        <svg class="wm" viewBox="-50 -50 100 100"><use href="#sun"/></svg>
+        <div class="top"><span>República Livre de Aurélia</span><svg width="34" height="34"><use href="#sun"/></svg></div>
+        <div class="mid">
+          <div class="photo" id="ini">A</div>
+          <dl>
+            <dt>Nome</dt><dd id="cNome">—</dd>
+            <dt>Origem</dt><dd id="cPais">—</dd>
+            <dt>Nascimento</dt><dd id="cNasc">—</dd>
+            <dt>Categoria</dt><dd id="cTipo">Cidadania</dd>
+            <dt>Número</dt><dd id="cNum">AUR-······</dd>
+          </dl>
+        </div>
+        <div class="mrz" id="mrz">P&lt;AUR&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+      </div>
+      <p class="note" style="text-align:center;color:#cfe3e5">Carteira ilustrativa, sem valor como documento oficial. O número oficial é emitido quando você envia o pedido.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="assembleia">
+  <div class="wrap two">
+    <div>
+      <h2>Assembleia Livre</h2>
+      <p class="mut">Todo cidadão aprovado vota nas propostas abertas. O voto é secreto: só o placar é público, e você pode mudar seu voto até o prazo.</p>
+      <div id="props"><p class="mut">Carregando propostas…</p></div>
+    </div>
+    <div class="card">
+      <h3>Sua credencial</h3>
+      <p class="mut" style="margin-top:0">Use o número e o código secreto recebidos no pedido para consultar o status e votar.</p>
+      <form id="cred" class="credf">
+        <label>Número de cidadão<input id="kNum" placeholder="AUR-100001" autocomplete="off"></label>
+        <label>Código secreto<input id="kCod" autocomplete="off"></label>
+        <div><button class="btn" type="submit">Consultar pedido</button></div>
+      </form>
+      <p id="kOut" role="status" style="margin:14px 0 0"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="moeda">
+  <div class="wrap two">
+    <div>
+      <h2>O Aurel</h2>
+      <div class="coin">
+        <svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="78" r="66" fill="#c98a1e"/><circle cx="75" cy="72" r="66" fill="#ffb347"/><circle cx="75" cy="72" r="54" fill="none" stroke="#c98a1e" stroke-width="3"/><use href="#sun" x="45" y="38" width="60" height="60"/><text x="75" y="116" text-anchor="middle" font-family="Marcellus,serif" font-size="13" fill="#7a4f0a">1 AUREL</text></svg>
+        <p style="flex:1 1 240px;margin:0">A moeda nacional é lastreada em ouro na proporção de 1 Aurel para 0,01 grama. Ninguém é obrigado a usá-la: em Aurélia, qualquer moeda aceita pelas partes é moeda legal.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Conversor</h3>
+      <p class="mut" style="margin-top:0">Cotação de referência: 1 AUR = R$ 6,20</p>
+      <div class="conv">
+        <label>Aurel (AUR)<input id="aur" type="number" min="0" step="1" value="100" inputmode="decimal"></label>
+        <output id="brl" for="aur">R$ 620,00</output>
+      </div>
+      <p class="note">Cotação fictícia, apenas ilustrativa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="noticias">
+  <div class="wrap">
+    <h2>Notícias da república</h2>
+    <div class="news" id="news"></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap two">
+    <h2>Perguntas frequentes</h2>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><b style="font-family:Marcellus,serif;font-size:20px">República Livre de Aurélia</b><br>Liberdade, Mar e Sol · Proclamada em 7 de dezembro de 2026</div>
+    <div style="max-width:52ch">Aurélia é uma micronação: um projeto independente, sem reconhecimento de nenhum Estado ou organismo internacional. A cidadania aureliana não substitui sua nacionalidade nem seus documentos oficiais.</div>
+  </div>
+</footer>
+<div class="demo" id="demo" hidden>Modo demonstração: os dados ficam só neste navegador. Preencha o config.js para ativar o backend Supabase.</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script>
+{
+const A=window.Aurelia||null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arts=[
+ ['Da liberdade','Toda pessoa é livre para agir como quiser, desde que não viole a vida, a liberdade ou a propriedade de outra.'],
+ ['Da propriedade','A propriedade adquirida de forma pacífica é inviolável. Nenhum bem será tomado sem consentimento.'],
+ ['Dos tributos','A república não cobrará impostos compulsórios. Sua manutenção depende de contribuições voluntárias.'],
+ ['Do governo','O governo tem três poderes pequenos, eleitos para mandatos curtos e sujeitos à revogação pelos cidadãos.'],
+ ['Da cidadania','Pode ser cidadão quem aceitar esta Constituição, sem distinção de origem, crença ou condição.'],
+ ['Das leis','Toda lei deve caber em uma página e perde a validade em dez anos, salvo renovação pela Assembleia.'],
+ ['Da paz','Aurélia não manterá exército permanente e buscará relações pacíficas com todas as nações.']];
+document.getElementById('arts').innerHTML=arts.map((a,i)=>`<div class="art"><span class="n">Art. ${i+1}º</span><h3>${a[0]}</h3><p>${a[1]}</p></div>`).join('');
+
+const dataBR=d=>{const [y,m,dd]=String(d).slice(0,10).split('-');return dd+'/'+m+'/'+y};
+const newsEl=document.getElementById('news');
+const loadNews=async()=>{try{const ns=await A.noticias();newsEl.innerHTML=ns.length?ns.map(n=>`<article class="card"><time>${esc(dataBR(n.publicado_em))}</time><h3 style="margin-top:6px">${esc(n.titulo)}</h3><p>${esc(n.resumo)}</p></article>`).join(''):'<p class="mut">Nenhuma notícia publicada ainda.</p>'}catch(e){newsEl.innerHTML='<p class="mut">Não foi possível carregar as notícias.</p>'}};
+
+const faqs=[
+ ['Aurélia é um país reconhecido?','Ainda não. Como outras micronações, Aurélia busca reconhecimento e, enquanto isso, existe como comunidade organizada e projeto político.'],
+ ['Perco minha nacionalidade se virar cidadão?','Não. A cidadania aureliana é adicional e não interfere na sua nacionalidade nem nos seus documentos.'],
+ ['Quanto custa?','A cidadania é gratuita. Serviços como registro de empresa na e-residência têm taxas opcionais.'],
+ ['Posso visitar o território?','Ainda não há acesso regular à ilhota. As primeiras expedições serão anunciadas na seção de notícias.'],
+ ['Como posso ajudar?','Divulgando o projeto, participando da Assembleia Livre ou fazendo uma contribuição voluntária.']];
+document.getElementById('faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+// conversor
+const aur=document.getElementById('aur'),brl=document.getElementById('brl');
+const fmt=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const conv=()=>{const v=parseFloat(aur.value);brl.textContent=fmt.format(isFinite(v)&&v>0?v*6.2:0)};
+aur.addEventListener('input',conv);conv();
+
+// carteira de cidadão
+const $=id=>document.getElementById(id);
+const KEY='aurelia-pedido',CRED='aurelia-credencial';
+let emitido='';
+const plain=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().replace(/[^A-Z]+/g,'<');
+const card=()=>{
+  const n=$('nome').value.trim(),p=$('pais').value.trim(),d=$('nasc').value;
+  $('cNome').textContent=n||'—';$('cPais').textContent=p||'—';
+  $('cNasc').textContent=d?d.split('-').reverse().join('/'):'—';
+  $('cTipo').textContent=$('tipo').value;
+  $('ini').textContent=(n.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('')||'A').toUpperCase();
+  const num=emitido||'AUR-······';$('cNum').textContent=num;
+  $('mrz').textContent=('P<AUR'+plain(n)+'<<'+(emitido?emitido.replace('-',''):'')).padEnd(44,'<').slice(0,44);
+  try{localStorage.setItem(KEY,JSON.stringify({n,p,d,t:$('tipo').value,m:$('motivo').value,e:$('email').value}))}catch(e){}
+};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){$('nome').value=s.n||'';$('pais').value=s.p||'';$('nasc').value=s.d||'';$('tipo').value=s.t||'Cidadania';$('motivo').value=s.m||'';$('email').value=s.e||''}}catch(e){}
+try{const c=JSON.parse(localStorage.getItem(CRED)||'null');if(c){emitido=c.numero;$('kNum').value=c.numero;$('kCod').value=c.codigo}}catch(e){}
+['nome','pais','nasc','tipo','motivo','email'].forEach(id=>$(id).addEventListener('input',card));
+card();
+
+const ok=$('ok');
+const say=(html)=>{ok.style.display='block';ok.innerHTML=html};
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d={nome:$('nome').value.trim(),pais:$('pais').value.trim(),nasc:$('nasc').value,tipo:$('tipo').value,email:$('email').value.trim(),motivo:$('motivo').value.trim()};
+  if(d.nome.length<3||d.pais.length<2||!d.nasc){say('Preencha nome completo, país de origem e data de nascimento.');return}
+  if(d.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){say('Confira o e-mail informado.');return}
+  if(!$('aceito').checked){say('Para continuar, aceite a Constituição de Aurélia.');return}
+  if(!A){say('O serviço de pedidos não carregou. Recarregue a página.');return}
+  const b=e.submitter||$('f').querySelector('button');b.disabled=true;say('Enviando pedido…');
+  try{
+    const r=await A.solicitar(d);
+    emitido=r.numero;card();
+    $('kNum').value=r.numero;$('kCod').value=r.codigo;
+    try{localStorage.setItem(CRED,JSON.stringify(r))}catch(err){}
+    say(`Pedido recebido! Seu número é <b>${esc(r.numero)}</b> e seu código secreto é <span class="code">${esc(r.codigo)}</span> <button type="button" class="copy" id="cp">Copiar</button><br>Guarde o código: ele não pode ser recuperado e é usado para consultar o status e votar na Assembleia. Seu pedido agora aguarda análise do Conselho.`);
+    $('cp').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(r.numero+' / '+r.codigo);ev.target.textContent='Copiado'}catch(err){ev.target.textContent='Copie manualmente'}});
+    loadStats();
+  }catch(err){say('Não foi possível enviar: '+esc(err.message))}
+  finally{b.disabled=false}
+});
+
+// credencial: consulta de status
+const kOut=$('kOut');
+const ST={pendente:'em análise pelo Conselho',aprovado:'aprovado — bem-vindo(a), cidadão!',recusado:'recusado'};
+$('cred').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const n=$('kNum').value.trim(),c=$('kCod').value.trim();
+  if(!n||!c){kOut.textContent='Informe o número e o código.';return}
+  kOut.textContent='Consultando…';
+  try{const r=await A.consultar(n,c);
+    kOut.innerHTML=r?`<b>${esc(r.nome)}</b> · ${esc(r.tipo)}<br>Pedido de ${esc(dataBR(r.criado))}: <b>${esc(ST[r.status]||r.status)}</b>`:'Número ou código inválido.';
+    try{if(r)localStorage.setItem(CRED,JSON.stringify({numero:n.toUpperCase(),codigo:c.toUpperCase()}))}catch(err){}
+  }catch(err){kOut.textContent='Erro na consulta: '+err.message}
+});
+
+// assembleia
+const props=$('props');
+const loadProps=async()=>{
+  try{const ps=await A.propostas();
+    props.innerHTML=ps.length?ps.map(p=>{const sim=+p.sim||0,nao=+p.nao||0,t=sim+nao,aberta=new Date(p.prazo)>new Date();
+      const ps2=t?Math.round(sim/t*100):0;
+      return `<div class="prop"><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>
+        <div class="bar" aria-hidden="true"><i style="width:${t?ps2:0}%"></i><i style="width:${t?100-ps2:0}%"></i></div>
+        <p class="note">Sim ${sim} · Não ${nao} · ${aberta?'Votação até '+esc(dataBR(new Date(p.prazo).toLocaleDateString('sv'))):'Encerrada'}</p>
+        ${aberta?`<div class="votes"><button class="btn small sea" data-v="1" data-id="${esc(p.id)}">Votar sim</button><button class="btn small" data-v="0" data-id="${esc(p.id)}">Votar não</button></div>`:''}</div>`}).join('')
+      :'<p class="mut">Nenhuma proposta em votação no momento.</p>';
+  }catch(e){props.innerHTML='<p class="mut">Não foi possível carregar as propostas.</p>'}
+};
+props.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-id]');if(!b)return;
+  const n=$('kNum').value.trim(),c=$('kCod').value.trim();
+  if(!n||!c){kOut.textContent='Para votar, preencha sua credencial ao lado (número e código).';$('kNum').focus();return}
+  b.disabled=true;
+  try{kOut.textContent=await A.votar(n,c,b.dataset.id,b.dataset.v==='1');await loadProps()}
+  catch(err){kOut.textContent=err.message;b.disabled=false}
+});
+
+// estatísticas
+const loadStats=async()=>{try{const s=await A.stats();$('sCid').textContent=Number(s.cidadaos).toLocaleString('pt-BR');$('sPais').textContent=Number(s.paises).toLocaleString('pt-BR')}catch(e){}};
+
+if(A){if(!A.CLOUD)$('demo').hidden=false;loadStats();loadNews();loadProps()}
+else{newsEl.innerHTML=props.innerHTML='<p class="mut">Serviço indisponível.</p>'}
+}
+</script>
+</body>
+</html>

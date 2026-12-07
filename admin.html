@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conselho de Aurélia</title>
+<meta name="claude:search" content="Painel administrativo do Conselho de uma micronação fictícia. O administrador entra com e-mail e senha, aprova ou recusa pedidos de cidadania, publica notícias e abre propostas para votação. Visual sóbrio em azul-petróleo e coral.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbrio, de gabinete. IDEA: a mesa do Conselho — uma pilha de pedidos para despachar.
+   PICTURE: a tabela de pedidos é a peça principal. COLOUR and TYPE: mesmos do site. LAYOUT: barra, abas, tabela. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071c21);--ink:light-dark(#0b2a31,#e6f3f4);--soft:light-dark(#eef6f6,#0d2a31);--line:light-dark(#cfe2e3,#1d434b);--sea:#0b5d6b;--deep:#073f49;--coral:#e8453c;--sun:#ffb347;--mut:light-dark(#4b6a70,#9fbec2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(28px,4vw,40px)}h2{font-size:24px}
+header{background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px max(5vw,16px)}
+header a{color:#fff;font-family:Marcellus,serif;font-size:19px;text-decoration:none;margin-right:auto}
+main{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:600 15px "Source Sans 3",sans-serif;cursor:pointer;background:var(--coral);color:#fff}
+.btn.sea{background:var(--sea)}.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+form{display:grid;gap:12px;max-width:560px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px "Source Sans 3",sans-serif;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.tabs button{min-height:44px;padding:0 16px;border:0;background:none;color:var(--mut);font:600 16px "Source Sans 3",sans-serif;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--coral)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.mut{color:var(--mut)}.msg{min-height:1.5em;color:var(--coral);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--line);padding:8px}
+td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.st{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+.st.pendente{background:#ffb34733;color:light-dark(#7a4f0a,#ffcf8a)}.st.aprovado{background:#0b5d6b26;color:light-dark(#0b5d6b,#7fd3df)}.st.recusado{background:#e8453c26;color:light-dark(#b3261e,#ff9b94)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.item{border-top:1px solid var(--line);padding:14px 0;display:flex;gap:12px;justify-content:space-between;align-items:start}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.demo{background:var(--sun);color:#3a2500;text-align:center;font-size:14px;padding:8px 16px}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="demo" id="demo" hidden>Modo demonstração: qualquer e-mail entra, e os dados ficam só neste navegador.</div>
+<header><a href="index.html">← República Livre de Aurélia</a><button class="btn ghost" id="sair" hidden>Sair</button></header>
+<main>
+  <section id="login">
+    <h1>Conselho Executivo</h1>
+    <p class="mut">Acesso restrito aos conselheiros cadastrados como administradores.</p>
+    <form id="lf">
+      <label>E-mail<input id="le" type="email" autocomplete="username" required></label>
+      <label>Senha<input id="ls" type="password" autocomplete="current-password"></label>
+      <div><button class="btn" type="submit">Entrar</button></div>
+      <p class="msg" id="lm" role="status"></p>
+    </form>
+  </section>
+
+  <section id="painel" hidden>
+    <h1>Mesa do Conselho</h1>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="tp" aria-selected="true">Pedidos</button>
+      <button role="tab" data-t="tn" aria-selected="false">Notícias</button>
+      <button role="tab" data-t="tv" aria-selected="false">Propostas</button>
+    </div>
+    <p class="msg" id="pm" role="status"></p>
+
+    <div id="tp">
+      <div class="bar">
+        <label>Mostrar<select id="flt"><option value="pendente">Pendentes</option><option value="aprovado">Aprovados</option><option value="recusado">Recusados</option><option value="">Todos</option></select></label>
+        <span class="mut" id="cnt"></span>
+      </div>
+      <table class="stack"><thead><tr><th>Número</th><th>Nome</th><th>País</th><th>Tipo</th><th>Motivo</th><th>Status</th><th>Ações</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+
+    <div id="tn" hidden class="grid">
+      <form id="nf"><h2>Publicar notícia</h2>
+        <label>Título<input id="nt" required maxlength="120"></label>
+        <label>Resumo<textarea id="nr" rows="4" required maxlength="600"></textarea></label>
+        <label>Data<input id="nd" type="date" required></label>
+        <div><button class="btn" type="submit">Publicar</button></div>
+      </form>
+      <div><h2>Publicadas</h2><div id="nl"></div></div>
+    </div>
+
+    <div id="tv" hidden class="grid">
+      <form id="vf"><h2>Abrir votação</h2>
+        <label>Título da proposta<input id="vt" required maxlength="120"></label>
+        <label>Texto<textarea id="vx" rows="5" maxlength="2000"></textarea></label>
+        <label>Prazo<input id="vp" type="date" required></label>
+        <div><button class="btn" type="submit">Abrir votação</button></div>
+      </form>
+      <div><h2>Propostas</h2><div id="vl"></div></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script>
+{
+const A=window.Aurelia,esc=A.esc,$=id=>document.getElementById(id);
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const br=d=>String(d).slice(0,10).split('-').reverse().join('/');
+const pm=$('pm'),flash=t=>{pm.textContent=t;setTimeout(()=>{if(pm.textContent===t)pm.textContent=''},4000)};
+if(!A.CLOUD){$('demo').hidden=false;$('ls').placeholder='não precisa no modo demo'}
+
+const entrar=()=>{$('login').hidden=true;$('painel').hidden=false;$('sair').hidden=false;$('nd').value=hoje();loadPedidos();loadNews();loadProps()};
+$('lf').addEventListener('submit',async e=>{e.preventDefault();$('lm').textContent='Entrando…';
+  try{await A.admin.login($('le').value.trim(),$('ls').value);$('lm').textContent='';entrar()}catch(err){$('lm').textContent=err.message}});
+$('sair').addEventListener('click',async()=>{await A.admin.logout();location.reload()});
+
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('.tabs button').forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.t).hidden=x!==b})});
+
+// pedidos
+const loadPedidos=async()=>{
+  try{const ps=await A.admin.pedidos($('flt').value);
+    $('cnt').textContent=ps.length+(ps.length===1?' pedido':' pedidos');
+    $('rows').innerHTML=ps.length?ps.map(p=>`<tr><td class="n">${esc(p.numero)}<br><span class="mut">${esc(br(p.created_at))}</span></td><td>${esc(p.nome)}${p.email?`<br><span class="mut">${esc(p.email)}</span>`:''}</td><td>${esc(p.pais)}</td><td>${esc(p.tipo)}</td><td>${esc(p.motivo)}</td><td><span class="st ${esc(p.status)}">${esc(p.status)}</span></td>
+      <td><div class="acts">${p.status!=='aprovado'?`<button class="btn sea" data-id="${esc(p.id)}" data-s="aprovado">Aprovar</button>`:''}${p.status!=='recusado'?`<button class="btn ghost" data-id="${esc(p.id)}" data-s="recusado">Recusar</button>`:''}</div></td></tr>`).join('')
+      :'<tr><td colspan="7" class="mut">Nenhum pedido nesta lista.</td></tr>';
+  }catch(err){flash('Erro ao carregar pedidos: '+err.message)}
+};
+$('flt').addEventListener('change',loadPedidos);
+$('rows').addEventListener('click',async e=>{const b=e.target.closest('button[data-id]');if(!b)return;b.disabled=true;
+  try{await A.admin.decidir(b.dataset.id,b.dataset.s);flash('Pedido '+b.dataset.s+'.');loadPedidos()}catch(err){flash(err.message);b.disabled=false}});
+
+// notícias
+const loadNews=async()=>{try{const ns=await A.noticias();
+  $('nl').innerHTML=ns.map(n=>`<div class="item"><div><b>${esc(n.titulo)}</b><br><span class="mut">${esc(br(n.publicado_em))}</span></div><button class="btn ghost" data-n="${esc(n.id)}">Apagar</button></div>`).join('')||'<p class="mut">Nenhuma notícia.</p>'}catch(err){flash(err.message)}};
+$('nf').addEventListener('submit',async e=>{e.preventDefault();
+  try{await A.admin.publicar({titulo:$('nt').value.trim(),resumo:$('nr').value.trim(),publicado_em:$('nd').value});$('nt').value=$('nr').value='';flash('Notícia publicada.');loadNews()}catch(err){flash(err.message)}});
+$('nl').addEventListener('click',async e=>{const b=e.target.closest('button[data-n]');if(!b)return;
+  if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Confirmar';return}
+  try{await A.admin.apagarNoticia(b.dataset.n);loadNews()}catch(err){flash(err.message)}});
+
+// propostas
+const loadProps=async()=>{try{const ps=await A.propostas();
+  $('vl').innerHTML=ps.map(p=>`<div class="item"><div><b>${esc(p.titulo)}</b><br><span class="mut">Sim ${+p.sim||0} · Não ${+p.nao||0} · até ${esc(new Date(p.prazo).toLocaleDateString('pt-BR'))}</span></div><button class="btn ghost" data-p="${esc(p.id)}">Apagar</button></div>`).join('')||'<p class="mut">Nenhuma proposta.</p>'}catch(err){flash(err.message)}};
+$('vf').addEventListener('submit',async e=>{e.preventDefault();
+  const prazo=new Date($('vp').value+'T23:59:59');if(!(prazo>new Date())){flash('Escolha um prazo no futuro.');return}
+  try{await A.admin.criarProposta({titulo:$('vt').value.trim(),texto:$('vx').value.trim(),prazo:prazo.toISOString()});$('vt').value=$('vx').value='';flash('Votação aberta.');loadProps()}catch(err){flash(err.message)}});
+$('vl').addEventListener('click',async e=>{const b=e.target.closest('button[data-p]');if(!b)return;
+  if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Confirmar';return}
+  try{await A.admin.apagarProposta(b.dataset.p);loadProps()}catch(err){flash(err.message)}});
+
+A.admin.logado().then(ok=>{if(ok)entrar()}).catch(()=>{});
+}
+</script>
+</body>
+</html>
